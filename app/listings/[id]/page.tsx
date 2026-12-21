@@ -7,6 +7,7 @@ import { formatPrice, getListing } from "@/lib/listings";
 import { ImageCarousel } from "@/components/image-carousel";
 import { LocationMap } from "@/components/location-map";
 import { ListingActions } from "../../me/listing-actions";
+import { ReportForm } from "./report-form";
 
 export default async function ListingPage({
   params,
@@ -86,6 +87,7 @@ export default async function ListingPage({
           )}
         </div>
       )}
+      {session && !isOwner && <ReportForm id={listing.id} />}
     </article>
   );
 }
