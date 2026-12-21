@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createListing } from "./actions";
+import type { FormState } from "@/lib/listing-schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,19 +16,29 @@ function checkImages(e: React.ChangeEvent<HTMLInputElement>) {
   e.target.reportValidity();
 }
 
+type Props = {
+  categories: { id: number; name: string }[];
+  action?: (state: FormState, formData: FormData) => Promise<FormState>;
+  initial?: Record<string, string>;
+  submitLabel?: string;
+  withImages?: boolean;
+};
+
 export function ListingForm({
   categories,
-}: {
-  categories: { id: number; name: string }[];
-}) {
-  const [state, action, pending] = useActionState(createListing, {
+  action = createListing,
+  initial = {},
+  submitLabel = "ثبت آگهی",
+  withImages = true,
+}: Props) {
+  const [state, formAction, pending] = useActionState(action, {
     error: "",
-    values: {},
+    values: initial,
   });
   const v = state.values;
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={formAction} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="title">عنوان</Label>
         <Input
@@ -86,22 +97,24 @@ export function ListingForm({
           required
         />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="images">عکس‌ها (تا ۳ تا)</Label>
-        <Input
-          id="images"
-          name="images"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-          onChange={checkImages}
-        />
-      </div>
+      {withImages && (
+        <div className="space-y-2">
+          <Label htmlFor="images">عکس‌ها (تا ۳ تا)</Label>
+          <Input
+            id="images"
+            name="images"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            onChange={checkImages}
+          />
+        </div>
+      )}
 
       {state.error && <p className="text-sm text-destructive">{state.error}</p>}
 
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending ? "در حال ثبت..." : "ثبت آگهی"}
+        {pending ? "صبر کنید..." : submitLabel}
       </Button>
     </form>
   );

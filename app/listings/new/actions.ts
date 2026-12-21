@@ -3,25 +3,15 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { put } from "@vercel/blob";
-import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { pool } from "@/lib/db";
-
-const schema = z.object({
-  title: z.string().trim().min(3).max(100),
-  description: z.string().trim().min(10).max(2000),
-  price: z.coerce.number().int().min(0).max(1_000_000_000),
-  category_id: z.coerce.number().int().positive(),
-  contact: z.string().trim().min(3).max(100),
-});
+import { listingSchema, type FormState } from "@/lib/listing-schema";
 
 const types: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
 };
-
-export type FormState = { error: string; values: Record<string, string> };
 
 export async function createListing(
   _: FormState,
@@ -36,7 +26,7 @@ export async function createListing(
   formData.delete("images");
 
   const values = Object.fromEntries(formData) as Record<string, string>;
-  const parsed = schema.safeParse(values);
+  const parsed = listingSchema.safeParse(values);
   if (!parsed.success) {
     return {
       error: "فیلدها رو درست پر کن و عکس‌ها رو دوباره انتخاب کن",
