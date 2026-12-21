@@ -21,9 +21,10 @@ export async function toggleSold(id: number) {
     [id, userId],
   );
   revalidatePath("/me");
+  revalidatePath(`/listings/${id}`);
 }
 
-export async function deleteListing(id: number) {
+export async function deleteListing(id: number, leave = false) {
   const userId = await getUserId();
   const { rows } = await pool.query<{ url: string }>(
     `select i.url from listing_images i
@@ -36,5 +37,6 @@ export async function deleteListing(id: number) {
     userId,
   ]);
   if (rows.length) await del(rows.map((r) => r.url));
+  if (leave) redirect("/me");
   revalidatePath("/me");
 }

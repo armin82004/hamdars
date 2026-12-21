@@ -2,6 +2,7 @@ import { pool } from "./db";
 
 export type Listing = {
   id: number;
+  user_id: string;
   title: string;
   description: string;
   price: string;
@@ -13,7 +14,7 @@ export type Listing = {
 };
 
 const select = `
-  select l.id, l.title, l.description, l.price, l.contact,
+  select l.id, l.user_id, l.title, l.description, l.price, l.contact,
          c.name as category, u.name as seller, l.sold_at is not null as sold,
          array(select url from listing_images i where i.listing_id = l.id order by i.id) as images
   from listings l
