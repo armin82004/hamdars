@@ -1,0 +1,7 @@
+export default function Loading() {
+  return (
+    <p className="animate-pulse py-20 text-center text-muted-foreground">
+      در حال بارگذاری...
+    </p>
+  );
+}

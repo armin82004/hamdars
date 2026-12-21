@@ -3,6 +3,7 @@ import { Vazirmatn } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { DirectionProvider } from "@/components/ui/direction";
 import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -11,7 +12,7 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: "همدرس",
+  title: { default: "همدرس", template: "%s | همدرس" },
   description: "خرید و فروش وسایل دست‌دوم دانشجویی",
 };
 
@@ -27,11 +28,14 @@ export default function RootLayout({
       className={vazirmatn.variable}
       suppressHydrationWarning
     >
-      <body className="font-sans antialiased">
+      <body className="flex min-h-screen flex-col font-sans antialiased">
         <DirectionProvider direction="rtl">
           <ThemeProvider>
             <Header />
-            <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+            <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+              {children}
+            </main>
+            <Footer />
           </ThemeProvider>
         </DirectionProvider>
       </body>
