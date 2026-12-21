@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { formatPrice, getCategories, getListings } from "@/lib/listings";
+import { getCategories, getListings } from "@/lib/listings";
+import { ListingCard } from "@/components/listing-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -51,28 +52,7 @@ export default async function ListingsPage({
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {listings.map((l) => (
-            <Link
-              key={l.id}
-              href={`/listings/${l.id}`}
-              className="overflow-hidden rounded-xl border bg-card hover:border-primary"
-            >
-              {l.images[0] ? (
-                <img
-                  src={l.images[0]}
-                  alt={l.title}
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              ) : (
-                <div className="flex aspect-[4/3] items-center justify-center bg-muted text-muted-foreground">
-                  بدون عکس
-                </div>
-              )}
-              <div className="space-y-1 p-4">
-                <h2 className="font-bold">{l.title}</h2>
-                <p className="text-sm text-muted-foreground">{l.category}</p>
-                <p className="font-bold text-primary">{formatPrice(l.price)}</p>
-              </div>
-            </Link>
+            <ListingCard key={l.id} listing={l} />
           ))}
         </div>
       )}

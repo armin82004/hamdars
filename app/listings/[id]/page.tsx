@@ -40,7 +40,9 @@ export default async function ListingPage({
       </p>
       <p className="whitespace-pre-line leading-8">{listing.description}</p>
       <div className="rounded-lg border bg-card p-4">
-        {session ? (
+        {listing.sold ? (
+          <p className="font-bold">این وسیله فروخته شده.</p>
+        ) : session ? (
           <p>
             راه تماس: <bdi className="font-bold">{listing.contact}</bdi>
           </p>

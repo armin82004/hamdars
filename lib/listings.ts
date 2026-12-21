@@ -8,12 +8,13 @@ export type Listing = {
   contact: string;
   category: string;
   seller: string;
+  sold: boolean;
   images: string[];
 };
 
 const select = `
   select l.id, l.title, l.description, l.price, l.contact,
-         c.name as category, u.name as seller,
+         c.name as category, u.name as seller, l.sold_at is not null as sold,
          array(select url from listing_images i where i.listing_id = l.id order by i.id) as images
   from listings l
   join categories c on c.id = l.category_id
@@ -26,14 +27,23 @@ export async function getCategories() {
   return rows;
 }
 
-export async function getListings(q = "", category = "") {
+export async function getListings(q = "", category = "", limit = 30) {
   const { rows } = await pool.query<Listing>(
     `${select}
-     where ($1 = '' or l.title ilike '%' || $1 || '%' or l.description ilike '%' || $1 || '%')
+     where l.sold_at is null
+       and ($1 = '' or l.title ilike '%' || $1 || '%' or l.description ilike '%' || $1 || '%')
        and ($2 = '' or c.name = $2)
      order by l.created_at desc
-     limit 30`,
-    [q, category],
+     limit $3`,
+    [q, category, limit],
+  );
+  return rows;
+}
+
+export async function getUserListings(userId: string) {
+  const { rows } = await pool.query<Listing>(
+    `${select} where l.user_id = $1 order by l.created_at desc`,
+    [userId],
   );
   return rows;
 }
