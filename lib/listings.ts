@@ -31,15 +31,20 @@ export async function getCategories() {
   return rows;
 }
 
-export async function getListings(q = "", category = "", limit = 30) {
+export async function getListings(
+  q = "",
+  category = "",
+  limit = 30,
+  offset = 0,
+) {
   const { rows } = await pool.query<Listing>(
     `${select}
      where l.sold_at is null
        and ($1 = '' or l.title ilike '%' || $1 || '%' or l.description ilike '%' || $1 || '%')
        and ($2 = '' or c.name = $2)
-     order by l.created_at desc
-     limit $3`,
-    [q, category, limit],
+     order by l.created_at desc, l.id desc
+     limit $3 offset $4`,
+    [q, category, limit, offset],
   );
   return rows;
 }

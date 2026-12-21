@@ -7,6 +7,8 @@ import { pool } from "@/lib/db";
 import { listingSchema, type FormState } from "@/lib/listing-schema";
 import { getFiles, imageError, uploadImages, validFiles } from "@/lib/upload";
 
+const DAILY_LIMIT = 5;
+
 export async function createListing(
   _: FormState,
   formData: FormData,
@@ -21,6 +23,18 @@ export async function createListing(
   const parsed = listingSchema.safeParse(values);
   if (!parsed.success) return { error: "فیلدها رو درست پر کن", values };
   if (!validFiles(files)) return { error: imageError, values };
+
+  const recent = await pool.query<{ count: number }>(
+    `select count(*)::int as count from listings
+     where user_id = $1 and created_at > now() - interval '24 hours'`,
+    [session.user.id],
+  );
+  if (recent.rows[0].count >= DAILY_LIMIT) {
+    return {
+      error: "در ۲۴ ساعت گذشته ۵ آگهی ثبت کردی. بعداً دوباره امتحان کن.",
+      values,
+    };
+  }
 
   const urls = await uploadImages(files);
   const d = parsed.data;
