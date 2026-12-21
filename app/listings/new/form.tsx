@@ -1,44 +1,52 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { createListing } from "./actions";
 import type { FormState } from "@/lib/listing-schema";
+import { ImagePicker, type NewImage } from "@/components/image-picker";
+import { LocationMap, type Point } from "@/components/location-map";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-function checkImages(e: React.ChangeEvent<HTMLInputElement>) {
-  const files = Array.from(e.target.files ?? []);
-  const size = files.reduce((sum, f) => sum + f.size, 0);
-  const bad = files.length > 3 || size > 3.5 * 1024 * 1024;
-  e.target.setCustomValidity(bad ? "حداکثر ۳ عکس با حجم کل ۳.۵ مگابایت" : "");
-  e.target.reportValidity();
-}
-
 type Props = {
   categories: { id: number; name: string }[];
   action?: (state: FormState, formData: FormData) => Promise<FormState>;
   initial?: Record<string, string>;
+  initialImages?: string[];
   submitLabel?: string;
-  withImages?: boolean;
 };
 
 export function ListingForm({
   categories,
   action = createListing,
   initial = {},
+  initialImages = [],
   submitLabel = "ثبت آگهی",
-  withImages = true,
 }: Props) {
   const [state, formAction, pending] = useActionState(action, {
     error: "",
     values: initial,
   });
+  const [kept, setKept] = useState(initialImages);
+  const [added, setAdded] = useState<NewImage[]>([]);
+  const [point, setPoint] = useState<Point | null>(
+    initial.lat && initial.lng
+      ? [Number(initial.lat), Number(initial.lng)]
+      : null,
+  );
+  const [mapKey, setMapKey] = useState(0);
   const v = state.values;
 
+  function submit(formData: FormData) {
+    kept.forEach((url) => formData.append("keep", url));
+    added.forEach((a) => formData.append("images", a.file));
+    formAction(formData);
+  }
+
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={submit} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="title">عنوان</Label>
         <Input
@@ -97,19 +105,42 @@ export function ListingForm({
           required
         />
       </div>
-      {withImages && (
-        <div className="space-y-2">
-          <Label htmlFor="images">عکس‌ها (تا ۳ تا)</Label>
-          <Input
-            id="images"
-            name="images"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            onChange={checkImages}
-          />
-        </div>
-      )}
+
+      <ImagePicker
+        kept={kept}
+        added={added}
+        onKeptChange={setKept}
+        onAddedChange={setAdded}
+      />
+
+      <div className="space-y-2">
+        <Label htmlFor="address">محل تحویل (اختیاری)</Label>
+        <Input
+          id="address"
+          name="address"
+          defaultValue={v.address}
+          maxLength={200}
+          placeholder="مثلاً ورودی دانشکده‌ی مهندسی"
+        />
+        <p className="text-xs text-muted-foreground">
+          روی نقشه کلیک کن. بهتره یک جای عمومی رو انتخاب کنی، نه خونه یا اتاقت.
+        </p>
+        <LocationMap key={mapKey} value={point} onChange={setPoint} />
+        {point && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setPoint(null);
+              setMapKey(mapKey + 1);
+            }}
+          >
+            حذف موقعیت
+          </Button>
+        )}
+        <input type="hidden" name="lat" value={point?.[0] ?? ""} />
+        <input type="hidden" name="lng" value={point?.[1] ?? ""} />
+      </div>
 
       {state.error && <p className="text-sm text-destructive">{state.error}</p>}
 

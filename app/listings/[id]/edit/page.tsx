@@ -1,8 +1,8 @@
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { getCategories, getListing } from "@/lib/listings";
 import { pool } from "@/lib/db";
-import { getCategories } from "@/lib/listings";
 import { ListingForm } from "../../new/form";
 import { updateListing } from "./actions";
 
@@ -17,15 +17,12 @@ export default async function EditListingPage({
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id < 1 || id > 2147483647) notFound();
 
-  const { rows } = await pool.query(
-    `select title, description, price, category_id, contact
-     from listings where id = $1 and user_id = $2`,
-    [id, session.user.id],
-  );
-  if (!rows[0]) notFound();
+  const listing = await getListing(id);
+  if (!listing || listing.user_id !== session.user.id) notFound();
 
-  const initial = Object.fromEntries(
-    Object.entries(rows[0]).map(([key, value]) => [key, String(value)]),
+  const { rows } = await pool.query(
+    "select category_id from listings where id = $1",
+    [id],
   );
 
   return (
@@ -34,9 +31,18 @@ export default async function EditListingPage({
       <ListingForm
         categories={await getCategories()}
         action={updateListing.bind(null, id)}
-        initial={initial}
+        initial={{
+          title: listing.title,
+          description: listing.description,
+          price: listing.price,
+          contact: listing.contact,
+          category_id: String(rows[0].category_id),
+          address: listing.address,
+          lat: String(listing.lat ?? ""),
+          lng: String(listing.lng ?? ""),
+        }}
+        initialImages={listing.images}
         submitLabel="ذخیره‌ی تغییرات"
-        withImages={false}
       />
     </div>
   );

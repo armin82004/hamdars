@@ -1,8 +1,11 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MapPin } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { formatPrice, getListing } from "@/lib/listings";
+import { ImageCarousel } from "@/components/image-carousel";
+import { LocationMap } from "@/components/location-map";
 import { ListingActions } from "../../me/listing-actions";
 
 export default async function ListingPage({
@@ -18,20 +21,14 @@ export default async function ListingPage({
 
   const session = await auth.api.getSession({ headers: await headers() });
   const isOwner = session?.user.id === listing.user_id;
+  const { lat, lng } = listing;
+  const showPlace =
+    session && (!listing.sold || isOwner) && (listing.address || lat !== null);
 
   return (
     <article className="mx-auto max-w-2xl space-y-4">
       {listing.images.length > 0 && (
-        <div className="flex snap-x gap-3 overflow-x-auto">
-          {listing.images.map((url) => (
-            <img
-              key={url}
-              src={url}
-              alt={listing.title}
-              className="h-72 w-full shrink-0 snap-center rounded-xl bg-muted object-contain"
-            />
-          ))}
-        </div>
+        <ImageCarousel images={listing.images} title={listing.title} />
       )}
       <p className="text-sm text-muted-foreground">
         {listing.category}، فروشنده: {listing.seller}
@@ -41,6 +38,28 @@ export default async function ListingPage({
         {formatPrice(listing.price)}
       </p>
       <p className="whitespace-pre-line leading-8">{listing.description}</p>
+
+      {showPlace && (
+        <section className="space-y-3 rounded-xl border bg-card p-4">
+          <h2 className="flex items-center gap-2 font-bold">
+            <MapPin className="size-5 text-primary" /> محل تحویل
+          </h2>
+          {listing.address && <p>{listing.address}</p>}
+          {lat !== null && lng !== null && (
+            <>
+              <LocationMap value={[lat, lng]} />
+              <a
+                href={`https://www.google.com/maps?q=${lat},${lng}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block text-primary underline"
+              >
+                باز کردن در Google Maps
+              </a>
+            </>
+          )}
+        </section>
+      )}
 
       {isOwner ? (
         <div className="space-y-3 rounded-lg border border-primary/40 bg-accent p-4">
@@ -62,7 +81,7 @@ export default async function ListingPage({
               <Link href="/login" className="underline">
                 وارد شو
               </Link>{" "}
-              تا راه تماس رو ببینی.
+              تا راه تماس و محل تحویل رو ببینی.
             </p>
           )}
         </div>

@@ -7,6 +7,9 @@ export type Listing = {
   description: string;
   price: string;
   contact: string;
+  address: string;
+  lat: number | null;
+  lng: number | null;
   category: string;
   seller: string;
   sold: boolean;
@@ -14,7 +17,7 @@ export type Listing = {
 };
 
 const select = `
-  select l.id, l.user_id, l.title, l.description, l.price, l.contact,
+  select l.id, l.user_id, l.title, l.description, l.price, l.contact, l.address, l.lat, l.lng,
          c.name as category, u.name as seller, l.sold_at is not null as sold,
          array(select url from listing_images i where i.listing_id = l.id order by i.id) as images
   from listings l
