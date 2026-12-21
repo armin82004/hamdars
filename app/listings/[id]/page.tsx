@@ -19,6 +19,18 @@ export default async function ListingPage({
 
   return (
     <article className="mx-auto max-w-2xl space-y-4">
+      {listing.images.length > 0 && (
+        <div className="flex snap-x gap-3 overflow-x-auto">
+          {listing.images.map((url) => (
+            <img
+              key={url}
+              src={url}
+              alt={listing.title}
+              className="h-72 w-full shrink-0 snap-center rounded-xl bg-muted object-contain"
+            />
+          ))}
+        </div>
+      )}
       <p className="text-sm text-muted-foreground">
         {listing.category}، فروشنده: {listing.seller}
       </p>

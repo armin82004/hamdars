@@ -8,11 +8,13 @@ export type Listing = {
   contact: string;
   category: string;
   seller: string;
+  images: string[];
 };
 
 const select = `
   select l.id, l.title, l.description, l.price, l.contact,
-         c.name as category, u.name as seller
+         c.name as category, u.name as seller,
+         array(select url from listing_images i where i.listing_id = l.id order by i.id) as images
   from listings l
   join categories c on c.id = l.category_id
   join "user" u on u.id = l.user_id`;

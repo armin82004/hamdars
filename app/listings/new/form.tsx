@@ -7,6 +7,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
+function checkImages(e: React.ChangeEvent<HTMLInputElement>) {
+  const files = Array.from(e.target.files ?? []);
+  const size = files.reduce((sum, f) => sum + f.size, 0);
+  const bad = files.length > 3 || size > 3.5 * 1024 * 1024;
+  e.target.setCustomValidity(bad ? "حداکثر ۳ عکس با حجم کل ۳.۵ مگابایت" : "");
+  e.target.reportValidity();
+}
+
 export function ListingForm({
   categories,
 }: {
@@ -76,6 +84,17 @@ export function ListingForm({
           defaultValue={v.contact}
           minLength={3}
           required
+        />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="images">عکس‌ها (تا ۳ تا)</Label>
+        <Input
+          id="images"
+          name="images"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          onChange={checkImages}
         />
       </div>
 
