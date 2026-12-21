@@ -56,6 +56,9 @@ export function UserMenu() {
         <DropdownMenuItem render={<Link href="/me" />}>
           پروفایل من
         </DropdownMenuItem>
+        <DropdownMenuItem render={<Link href="/favorites" />}>
+          ذخیره‌شده‌ها
+        </DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/listings" />}>
           آگهی‌ها
         </DropdownMenuItem>

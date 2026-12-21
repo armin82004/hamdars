@@ -3,11 +3,24 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin } from "lucide-react";
 import { auth } from "@/lib/auth";
-import { formatPrice, getListing } from "@/lib/listings";
+import { formatPrice, getListing, isFavorite } from "@/lib/listings";
+import { FavoriteButton } from "@/components/favorite-button";
 import { ImageCarousel } from "@/components/image-carousel";
 import { LocationMap } from "@/components/location-map";
 import { ListingActions } from "../../me/listing-actions";
 import { ReportForm } from "./report-form";
+
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const id = Number((await params).id);
+  const valid = Number.isInteger(id) && id > 0 && id <= 2147483647;
+  const listing = valid ? await getListing(id) : undefined;
+  return { title: listing?.title ?? "آگهی پیدا نشد" };
+}
 
 export default async function ListingPage({
   params,
@@ -22,6 +35,7 @@ export default async function ListingPage({
 
   const session = await auth.api.getSession({ headers: await headers() });
   const isOwner = session?.user.id === listing.user_id;
+  const saved = session ? await isFavorite(session.user.id, id) : false;
   const { lat, lng } = listing;
   const showPlace =
     session && (!listing.sold || isOwner) && (listing.address || lat !== null);
@@ -35,9 +49,14 @@ export default async function ListingPage({
         {listing.category}، فروشنده: {listing.seller}
       </p>
       <h1 className="text-3xl font-black">{listing.title}</h1>
-      <p className="text-xl font-bold text-primary">
-        {formatPrice(listing.price)}
-      </p>
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-xl font-bold text-primary">
+          {formatPrice(listing.price)}
+        </p>
+        {session && !isOwner && (
+          <FavoriteButton id={listing.id} saved={saved} />
+        )}
+      </div>
       <p className="whitespace-pre-line leading-8">{listing.description}</p>
 
       {showPlace && (

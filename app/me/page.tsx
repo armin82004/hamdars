@@ -8,6 +8,9 @@ import { Button } from "@/components/ui/button";
 import { ListingActions } from "./listing-actions";
 import { Settings } from "./settings";
 
+export const metadata = { title: "پروفایل من" };
+
+
 export default async function ProfilePage({
   searchParams,
 }: {

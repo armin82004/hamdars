@@ -4,6 +4,8 @@ import { ListingCard } from "@/components/listing-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+export const metadata = { title: "آگهی‌ها" };
+
 const PAGE_SIZE = 12;
 
 export default async function ListingsPage({

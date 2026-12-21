@@ -4,6 +4,8 @@ import { auth } from "@/lib/auth"
 import { getCategories } from "@/lib/listings"
 import { ListingForm } from "./form"
 
+export const metadata = { title: "ثبت آگهی" };
+
 export default async function NewListingPage() {
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session) redirect("/login")

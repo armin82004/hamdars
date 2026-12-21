@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div dir="rtl">
 
-## Getting Started
+# 📚 همدرس
 
-First, run the development server:
+بازار خرید و فروش کتاب، جزوه و وسایل دست‌دوم بین دانشجوها.
+کتاب ترم قبلت، به کار یک هم‌دانشگاهی میاد.
+
+## ✨ امکانات
+
+### برای خریدار
+- جستجو در عنوان و توضیحات آگهی‌ها
+- فیلتر بر اساس دسته‌بندی و صفحه‌بندی
+- گالری عکس با امکان ورق زدن
+- نمایش محل تحویل روی نقشه و باز کردن در Google Maps
+- ذخیره‌ی آگهی‌ها در علاقه‌مندی‌ها
+- گزارش آگهی مشکوک
+
+### برای فروشنده
+- ثبت آگهی با تا ۳ عکس و پیش‌نمایش
+- انتخاب موقعیت مکانی روی نقشه
+- ویرایش، حذف و علامت «فروخته شد»
+- پروفایل با آگهی‌های فعال و فروخته‌شده
+- تغییر نام و رمز عبور
+
+### ظاهر
+- راست‌چین با فونت وزیرمتن
+- تم روشن و تاریک
+- سازگار با موبایل
+
+## 🔒 امنیت
+- راه تماس و محل تحویل فقط برای کاربران واردشده
+- بررسی مالکیت آگهی در سمت سرور برای ویرایش و حذف
+- اعتبارسنجی ورودی‌ها با Zod
+- کوئری‌های پارامتری برای جلوگیری از SQL Injection
+- محدودیت تلاش برای ورود
+- حداکثر ۵ آگهی در ۲۴ ساعت برای هر کاربر
+
+## 🛠 تکنولوژی‌ها
+
+| بخش | ابزار |
+|---|---|
+| فریم‌ورک | Next.js (App Router, Server Actions) |
+| زبان | TypeScript |
+| رابط کاربری | Tailwind CSS, shadcn/ui (Base UI) |
+| دیتابیس | PostgreSQL روی Neon با SQL خام |
+| احراز هویت | Better Auth |
+| ذخیره‌ی عکس | Vercel Blob |
+| نقشه | Leaflet, OpenStreetMap |
+| میزبانی | Vercel |
+
+## 🚀 اجرای پروژه
+
+پیش‌نیازها: Node.js (نسخه‌ی LTS)، یک دیتابیس PostgreSQL و یک Blob Store عمومی در Vercel.
+
+**۱. دریافت و نصب**
+
+```bash
+git clone https://github.com/USERNAME/hamdars.git
+cd hamdars
+npm install
+```
+
+**۲. ساخت فایل `.env`**
+
+```env
+DATABASE_URL="postgresql://..."
+BETTER_AUTH_SECRET="خروجی openssl rand -base64 32"
+BETTER_AUTH_URL="http://localhost:3000"
+BLOB_READ_WRITE_TOKEN="..."
+ADMIN_USER_IDS="شناسه‌ی کاربر ادمین"
+```
+
+**۳. ساخت جدول‌ها**
+
+اول جدول‌های احراز هویت:
+
+```bash
+npx auth@latest migrate
+```
+
+بعد محتوای `db/schema.sql` رو روی دیتابیس اجرا کن.
+
+**۴. اجرا**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+سایت روی http://localhost:3000 بالا میاد.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**ساخت ادمین:** بعد از ثبت‌نام، `id` حسابت رو از جدول `user` بردار، در `ADMIN_USER_IDS` بذار و به `/admin` برو.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 ساختار پروژه
 
-## Learn More
+```text
+app/
+  listings/     لیست، جزئیات، ثبت و ویرایش آگهی
+  me/           پروفایل
+  favorites/    ذخیره‌شده‌ها
+  admin/        مدیریت گزارش‌ها
+  api/auth/     مسیرهای Better Auth
+components/     کامپوننت‌های مشترک
+lib/            دیتابیس، احراز هویت، کوئری‌ها و آپلود
+db/             اسکیمای دیتابیس
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🗺 برنامه‌های آینده
+- [ ] بازیابی رمز عبور با ایمیل
+- [ ] تأیید ایمیل دانشگاهی
+- [ ] گفتگوی داخل برنامه
+</div>

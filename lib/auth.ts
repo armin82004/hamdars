@@ -5,5 +5,6 @@ import { pool } from "./db";
 export const auth = betterAuth({
   database: pool,
   emailAndPassword: { enabled: true },
+  rateLimit: { storage: "database" },
   plugins: [nextCookies()],
 });

@@ -67,3 +67,20 @@ export function formatPrice(price: string) {
     ? "رایگان"
     : `${Number(price).toLocaleString("fa-IR")} تومان`;
 }
+
+export async function getFavorites(userId: string) {
+  const { rows } = await pool.query<Listing>(
+    `${select} join favorites f on f.listing_id = l.id
+     where f.user_id = $1 order by f.created_at desc`,
+    [userId],
+  );
+  return rows;
+}
+
+export async function isFavorite(userId: string, listingId: number) {
+  const { rowCount } = await pool.query(
+    "select 1 from favorites where user_id = $1 and listing_id = $2",
+    [userId, listingId],
+  );
+  return Boolean(rowCount);
+}
