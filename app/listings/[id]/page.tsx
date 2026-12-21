@@ -1,0 +1,46 @@
+import { headers } from "next/headers";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { auth } from "@/lib/auth";
+import { formatPrice, getListing } from "@/lib/listings";
+
+export default async function ListingPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const id = Number((await params).id);
+  if (!Number.isInteger(id) || id < 1 || id > 2147483647) notFound();
+
+  const listing = await getListing(id);
+  if (!listing) notFound();
+
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  return (
+    <article className="mx-auto max-w-2xl space-y-4">
+      <p className="text-sm text-muted-foreground">
+        {listing.category}، فروشنده: {listing.seller}
+      </p>
+      <h1 className="text-3xl font-black">{listing.title}</h1>
+      <p className="text-xl font-bold text-primary">
+        {formatPrice(listing.price)}
+      </p>
+      <p className="whitespace-pre-line leading-8">{listing.description}</p>
+      <div className="rounded-lg border bg-card p-4">
+        {session ? (
+          <p>
+            راه تماس: <bdi className="font-bold">{listing.contact}</bdi>
+          </p>
+        ) : (
+          <p>
+            <Link href="/login" className="underline">
+              وارد شو
+            </Link>{" "}
+            تا راه تماس رو ببینی.
+          </p>
+        )}
+      </div>
+    </article>
+  );
+}
