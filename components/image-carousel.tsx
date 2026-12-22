@@ -31,7 +31,7 @@ export function ImageCarousel({
         <img
           src={images[i]}
           alt={title}
-          className="h-80 w-full object-contain"
+          className="aspect-[4/3] w-full object-contain"
         />
         {images.length > 1 && (
           <>
