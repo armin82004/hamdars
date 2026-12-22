@@ -87,10 +87,10 @@ export default async function Home() {
   return (
     <div className="space-y-24">
       {/* هیرو */}
-      <section className="relative isolate grid items-center gap-12 py-6 md:grid-cols-[1.1fr_0.9fr] md:py-14">
+      <section className="relative isolate grid items-center gap-10 py-6 md:grid-cols-[1.1fr_0.9fr] md:gap-12 md:py-14">
         <div
           aria-hidden
-          className="absolute inset-x-[-50vw] inset-y-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"
+          className="absolute inset-0 -z-10 rounded-3xl opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"
           style={{
             backgroundImage:
               "radial-gradient(var(--border) 1.2px, transparent 1.2px)",
@@ -98,12 +98,12 @@ export default async function Home() {
           }}
         />
 
-        <div className="space-y-7">
+        <div className="min-w-0 space-y-7">
           <p className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 text-sm text-muted-foreground">
             <span className="size-2 rounded-full bg-primary" />
             بازار دست‌دوم دانشجوهای دانشگاه
           </p>
-          <h1 className="text-4xl font-black leading-[1.5] md:text-5xl md:leading-[1.5]">
+          <h1 className="text-3xl font-black leading-[1.6] sm:text-4xl sm:leading-[1.6] md:text-5xl md:leading-[1.5]">
             کتاب ترم قبلت،{" "}
             <span className="bg-[linear-gradient(transparent_62%,var(--highlight)_62%)] px-1">
               به کار یک هم‌دانشگاهی
@@ -123,9 +123,9 @@ export default async function Home() {
               name="q"
               aria-label="جستجو"
               placeholder="دنبال چی می‌گردی؟"
-              className="h-11 border-0 bg-transparent shadow-none focus-visible:ring-0"
+              className="h-11 min-w-0 border-0 bg-transparent shadow-none focus-visible:ring-0"
             />
-            <Button type="submit" className="h-11 px-6">
+            <Button type="submit" className="h-11 shrink-0 px-5">
               <Search /> جستجو
             </Button>
           </form>
@@ -144,25 +144,20 @@ export default async function Home() {
           </div>
         </div>
 
-        <div aria-label="دسته‌بندی‌ها" className="relative">
+        <div aria-label="دسته‌بندی‌ها" className="relative min-w-0">
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 rounded-3xl opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-            style={{
-              backgroundImage:
-                "radial-gradient(var(--border) 1.2px, transparent 1.2px)",
-              backgroundSize: "22px 22px",
-            }}
+            className="absolute inset-6 -z-10 rounded-full bg-primary/20 blur-3xl"
           />
-          <div className="rounded-3xl border bg-card/70 p-6 pt-10 backdrop-blur">
-            <div className="flex items-end justify-center gap-2.5 border-b-8 border-primary/40 px-2">
+          <div className="overflow-hidden rounded-3xl border bg-card/70 p-4 pt-8 backdrop-blur sm:p-6 sm:pt-10">
+            <div className="flex items-end justify-center gap-1.5 border-b-8 border-primary/40 sm:gap-2.5">
               {shelf.map((book) => (
                 <Link
                   key={book.name}
                   href={`/listings?category=${encodeURIComponent(book.name)}`}
-                  className={`flex w-14 items-center justify-center rounded-t-lg shadow-md transition-transform hover:-translate-y-3 focus-visible:-translate-y-3 ${book.style}`}
+                  className={`flex w-11 items-center justify-center rounded-t-lg shadow-md transition-transform hover:-translate-y-3 focus-visible:-translate-y-3 sm:w-14 ${book.style}`}
                 >
-                  <span className="text-sm font-bold [writing-mode:vertical-rl]">
+                  <span className="text-xs font-bold [writing-mode:vertical-rl] sm:text-sm">
                     {book.name}
                   </span>
                 </Link>
