@@ -68,6 +68,12 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
       {error && <p className="text-sm text-destructive">{error}</p>}
 
+      {!isRegister && (
+        <Link href="/forgot-password" className="block text-sm text-primary">
+          رمزت رو فراموش کردی؟
+        </Link>
+      )}
+
       <Button type="submit" className="w-full" disabled={loading}>
         {loading ? "صبر کنید..." : isRegister ? "ثبت‌نام" : "ورود"}
       </Button>
