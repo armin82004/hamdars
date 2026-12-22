@@ -20,7 +20,7 @@ export async function Footer() {
 
   return (
     <footer className="mt-16 border-t bg-card">
-      <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <p className="flex items-center gap-2 text-xl font-black text-primary">
             <img src="/logo.png" alt="" className="size-8" />

@@ -87,7 +87,7 @@ export default async function Home() {
   return (
     <div className="space-y-24">
       {/* هیرو */}
-      <section className="relative isolate grid items-center gap-10 py-6 md:grid-cols-[1.1fr_0.9fr] md:gap-12 md:py-14">
+      <section className="relative isolate grid grid-cols-1 items-center gap-10 py-6 md:grid-cols-[1.1fr_0.9fr] md:gap-12 md:py-14">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 rounded-3xl opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"
@@ -178,8 +178,12 @@ export default async function Home() {
           { value: stats.users, label: "عضو" },
         ].map((s) => (
           <div key={s.label}>
-            <p className="text-3xl font-black text-primary">{fa(s.value)}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
+            <p className="text-2xl font-black text-primary sm:text-3xl">
+              {fa(s.value)}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+              {s.label}
+            </p>
           </div>
         ))}
       </section>
@@ -225,7 +229,7 @@ export default async function Home() {
             هنوز آگهی‌ای نیست. اولین آگهی رو تو ثبت کن.
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {latest.map((l) => (
               <ListingCard key={l.id} listing={l} />
             ))}
@@ -236,7 +240,7 @@ export default async function Home() {
       {/* چطور کار می‌کنه */}
       <section className="space-y-8">
         <h2 className="text-2xl font-black">چطور کار می‌کنه؟</h2>
-        <ol className="grid gap-4 md:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {steps.map((s, i) => (
             <li
               key={s.title}
@@ -259,14 +263,14 @@ export default async function Home() {
       </section>
 
       {/* معامله‌ی امن */}
-      <section className="grid gap-8 rounded-3xl bg-secondary p-8 md:grid-cols-[1fr_2fr] md:p-10">
+      <section className="grid grid-cols-1 gap-8 rounded-3xl bg-secondary p-6 sm:p-8 md:grid-cols-[1fr_2fr] md:p-10">
         <div className="space-y-2">
           <h2 className="text-2xl font-black">معامله‌ی امن</h2>
           <p className="leading-7 text-muted-foreground">
             چند قاعده‌ی ساده که جلوی دردسر رو می‌گیره.
           </p>
         </div>
-        <ul className="grid gap-6 sm:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {trust.map((t) => (
             <li key={t.title} className="space-y-2">
               <t.icon className="size-6 text-primary" />
@@ -280,7 +284,7 @@ export default async function Home() {
       </section>
 
       {/* دعوت به اقدام */}
-      <section className="relative overflow-hidden rounded-3xl bg-primary p-10 text-center text-primary-foreground md:p-14">
+      <section className="relative overflow-hidden rounded-3xl bg-primary p-8 text-center text-primary-foreground sm:p-10 md:p-14">
         <div
           aria-hidden
           className="absolute -top-16 -right-16 size-56 rounded-full bg-white/15"
@@ -290,7 +294,7 @@ export default async function Home() {
           className="absolute -bottom-20 -left-10 size-64 rounded-full bg-black/10"
         />
         <div className="relative space-y-5">
-          <h2 className="text-3xl font-black">
+          <h2 className="text-2xl font-black sm:text-3xl">
             چیزی داری که دیگه لازمش نداری؟
           </h2>
           <p className="mx-auto max-w-md leading-8 opacity-90">

@@ -63,11 +63,11 @@ export default async function ListingsPage({
             defaultValue={q}
             aria-label="جستجو"
             placeholder="دنبال چی می‌گردی؟"
-            className="h-11 bg-background"
+            className="h-11 min-w-0 bg-background"
           />
           {category && <input type="hidden" name="category" value={category} />}
           {sort !== "new" && <input type="hidden" name="sort" value={sort} />}
-          <Button type="submit" className="h-11 px-6">
+          <Button type="submit" className="h-11 shrink-0 px-5">
             <Search /> جستجو
           </Button>
         </form>
@@ -91,14 +91,16 @@ export default async function ListingsPage({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           {q ? (
             <>
-              <span className="text-muted-foreground">نتایج برای «{q}»</span>
+              <span className="break-words text-muted-foreground">
+                نتایج برای «{q}»
+              </span>
               <Link
                 href={link({ q: "" })}
                 aria-label="پاک کردن جستجو"
-                className="rounded-full border p-1 hover:border-primary"
+                className="shrink-0 rounded-full border p-1 hover:border-primary"
               >
                 <X className="size-3.5" />
               </Link>
@@ -136,7 +138,7 @@ export default async function ListingsPage({
           </Button>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {listings.map((l) => (
             <ListingCard key={l.id} listing={l} />
           ))}

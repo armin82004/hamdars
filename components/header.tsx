@@ -12,12 +12,12 @@ export function Header() {
         aria-hidden
         className="h-0.5 bg-gradient-to-l from-primary via-highlight to-primary"
       />
-      <div className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4">
+      <div className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-3 sm:gap-4 sm:px-4">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 text-xl font-black text-primary"
+          className="flex shrink-0 items-center gap-2 text-lg font-black text-primary sm:text-xl"
         >
-          <img src="/logo.png" alt="" className="size-9" />
+          <img src="/logo.png" alt="" className="size-8 sm:size-9" />
           همدرس
         </Link>
 
@@ -34,7 +34,7 @@ export function Header() {
           />
         </form>
 
-        <nav className="ms-auto flex items-center gap-1.5">
+        <nav className="ms-auto flex items-center gap-1 sm:gap-1.5">
           <Button
             variant="ghost"
             className="hidden sm:inline-flex"
@@ -54,7 +54,7 @@ export function Header() {
             <Heart />
           </Button>
           <Button
-            className="rounded-full"
+            className="rounded-full px-3 sm:px-4"
             nativeButton={false}
             render={<Link href="/listings/new" />}
           >

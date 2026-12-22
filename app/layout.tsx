@@ -12,8 +12,21 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: { default: "همدرس", template: "%s | همدرس" },
-  description: "خرید و فروش وسایل دست‌دوم دانشجویی",
+  metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "http://localhost:3000"),
+  title: {
+    default: "همدرس | خرید و فروش کتاب و وسایل دست‌دوم دانشجویی",
+    template: "%s | همدرس",
+  },
+  description:
+    "همدرس بازار خرید و فروش کتاب درسی، جزوه، لوازم مهندسی و وسایل دست‌دوم بین دانشجوهاست. آگهی رایگان ثبت کن یا ارزون‌تر بخر.",
+  verification: { google: "WaGVla5DMBTT6DcE_g6gzKiPWUHdIUzEni4b-GvQcFc" },
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    siteName: "همدرس",
+    title: "همدرس | خرید و فروش کتاب و وسایل دست‌دوم دانشجویی",
+    description: "کتاب ترم قبلت، به کار یک هم‌دانشگاهی میاد.",
+  },
 };
 
 export default function RootLayout({
@@ -42,3 +55,8 @@ export default function RootLayout({
     </html>
   );
 }
+
+<meta
+  name="google-site-verification"
+  content=""
+/>;

@@ -10,7 +10,6 @@ import { Settings } from "./settings";
 
 export const metadata = { title: "پروفایل من" };
 
-
 export default async function ProfilePage({
   searchParams,
 }: {
@@ -31,16 +30,18 @@ export default async function ProfilePage({
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 space-y-8">
       <header className="overflow-hidden rounded-2xl border bg-card">
         <div className="h-24 bg-gradient-to-l from-primary to-[#ffd166]" />
         <div className="flex flex-wrap items-end justify-between gap-4 px-6 pb-6">
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             <div className="-mt-10 flex size-20 items-center justify-center rounded-2xl border-4 border-card bg-highlight text-3xl font-black text-[#1a0f00]">
               {session.user.name.charAt(0)}
             </div>
-            <h1 className="text-2xl font-black">{session.user.name}</h1>
-            <p className="text-sm text-muted-foreground">
+            <h1 className="text-2xl font-black break-words">
+              {session.user.name}
+            </h1>
+            <p className="text-sm text-muted-foreground break-all">
               <bdi>{session.user.email}</bdi>
             </p>
             <p className="text-sm text-muted-foreground">
@@ -61,8 +62,8 @@ export default async function ProfilePage({
         </div>
       </header>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_300px]">
-        <section className="space-y-4">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_300px]">
+        <section className="min-w-0 space-y-4">
           <nav className="flex gap-6 border-b">
             {tabs.map((t) => (
               <Link
@@ -102,11 +103,11 @@ export default async function ProfilePage({
                     </div>
                   )}
                 </Link>
-                <div className="flex flex-1 flex-col justify-between gap-3">
+                <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
                   <div className="space-y-1">
                     <Link
                       href={`/listings/${l.id}`}
-                      className="text-lg font-bold hover:text-primary"
+                      className="text-lg font-bold break-words hover:text-primary"
                     >
                       {l.title}
                     </Link>

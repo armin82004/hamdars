@@ -59,7 +59,7 @@ export default async function ListingPage({
   });
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <nav
         aria-label="مسیر"
         className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
@@ -80,7 +80,7 @@ export default async function ListingPage({
         </Link>
       </nav>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_340px]">
         <article className="min-w-0 space-y-6">
           {listing.images.length > 0 ? (
             <ImageCarousel images={listing.images} title={listing.title} />
@@ -92,7 +92,7 @@ export default async function ListingPage({
           )}
 
           <div className="space-y-4">
-            <h1 className="text-3xl font-black leading-snug">
+            <h1 className="text-3xl font-black leading-snug break-words">
               {listing.title}
             </h1>
             <div className="flex flex-wrap gap-2 text-sm">
@@ -111,7 +111,7 @@ export default async function ListingPage({
 
           <section className="space-y-3 rounded-2xl border bg-card p-6">
             <h2 className="font-bold">توضیحات</h2>
-            <p className="whitespace-pre-line leading-8 text-muted-foreground">
+            <p className="whitespace-pre-line break-words leading-8 text-muted-foreground">
               {listing.description}
             </p>
           </section>
@@ -121,7 +121,9 @@ export default async function ListingPage({
               <h2 className="flex items-center gap-2 font-bold">
                 <MapPin className="size-5 text-primary" /> محل تحویل
               </h2>
-              {listing.address && <p>{listing.address}</p>}
+              {listing.address && (
+                <p className="break-words">{listing.address}</p>
+              )}
               {lat !== null && lng !== null && (
                 <>
                   <LocationMap value={[lat, lng]} />
@@ -139,7 +141,7 @@ export default async function ListingPage({
           )}
         </article>
 
-        <aside className="space-y-4 lg:sticky lg:top-24">
+        <aside className="min-w-0 space-y-4 lg:sticky lg:top-24">
           <div className="space-y-5 rounded-2xl border bg-card p-6">
             <div className="flex items-center justify-between">
               <span
@@ -161,12 +163,12 @@ export default async function ListingPage({
             </p>
 
             <div className="flex items-center gap-3 border-t pt-5">
-              <span className="flex size-11 items-center justify-center rounded-full bg-highlight text-lg font-black text-[#1a0f00]">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-highlight text-lg font-black text-[#1a0f00]">
                 {listing.seller.charAt(0)}
               </span>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs text-muted-foreground">فروشنده</p>
-                <p className="font-bold">{listing.seller}</p>
+                <p className="font-bold break-words">{listing.seller}</p>
               </div>
             </div>
 
@@ -180,7 +182,7 @@ export default async function ListingPage({
                   <p className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Phone className="size-4" /> راه تماس
                   </p>
-                  <p className="text-lg font-black">
+                  <p className="text-lg font-black break-words">
                     <bdi>{listing.contact}</bdi>
                   </p>
                 </div>

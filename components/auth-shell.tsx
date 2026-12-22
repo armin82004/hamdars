@@ -6,7 +6,12 @@ const perks = [
   "آگهی‌های موردعلاقه‌ات رو ذخیره کن",
 ];
 
-const books = ["h-24", "h-32", "h-20", "h-28"];
+const books = [
+  "h-24 bg-black/40",
+  "h-32 bg-black/25",
+  "h-20 bg-black/40",
+  "h-28 bg-black/25",
+];
 
 export function AuthShell({
   title,
@@ -18,7 +23,7 @@ export function AuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border bg-card shadow-sm lg:min-h-[34rem] lg:grid-cols-[1fr_1.1fr]">
+    <div className="mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-3xl border bg-card shadow-sm lg:min-h-[34rem] lg:grid-cols-[1fr_1.1fr]">
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-primary p-10 text-primary-foreground lg:flex">
         <div
           aria-hidden
@@ -52,16 +57,13 @@ export function AuthShell({
           aria-hidden
           className="relative flex items-end gap-2 border-b-4 border-black/25"
         >
-          {books.map((h, i) => (
-            <span
-              key={i}
-              className={`w-8 rounded-t-md bg-black/${i % 2 ? "25" : "40"} ${h}`}
-            />
+          {books.map((style, i) => (
+            <span key={i} className={`w-8 rounded-t-md ${style}`} />
           ))}
         </div>
       </aside>
 
-      <section className="flex flex-col justify-center p-6 sm:p-10">
+      <section className="min-w-0 flex flex-col justify-center p-6 sm:p-10">
         <div className="mb-8 space-y-2">
           <h1 className="text-3xl font-black">{title}</h1>
           <p className="text-muted-foreground">{subtitle}</p>
