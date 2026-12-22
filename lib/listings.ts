@@ -84,3 +84,26 @@ export async function isFavorite(userId: string, listingId: number) {
   );
   return Boolean(rowCount);
 }
+
+export async function getHomeStats() {
+  const { rows } = await pool.query<{
+    active: number;
+    sold: number;
+    users: number;
+  }>(
+    `select
+       (select count(*) from listings where sold_at is null)::int as active,
+       (select count(*) from listings where sold_at is not null)::int as sold,
+       (select count(*) from "user")::int as users`,
+  );
+  return rows[0];
+}
+
+export async function getCategoryCounts() {
+  const { rows } = await pool.query<{ name: string; count: number }>(
+    `select c.name, count(l.id) filter (where l.sold_at is null)::int as count
+     from categories c left join listings l on l.category_id = c.id
+     group by c.id order by c.id`,
+  );
+  return rows;
+}

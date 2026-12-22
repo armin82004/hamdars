@@ -28,7 +28,7 @@ export default function RootLayout({
       className={vazirmatn.variable}
       suppressHydrationWarning
     >
-      <body className="flex min-h-screen flex-col font-sans antialiased">
+      <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">
         <DirectionProvider direction="rtl">
           <ThemeProvider>
             <Header />
